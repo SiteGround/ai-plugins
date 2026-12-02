@@ -1,0 +1,15 @@
+{
+    "name": "siteground",
+    "version": "1.1.0",
+    "description": "Manage your SiteGround services from your AI coding tool through SiteGround's MCP server, for example deploying Node.js apps and managing their environment variables, rollbacks and runtime errors",
+    "mcpServers": {
+        "siteground": {
+            "httpUrl": "https://client-api.siteground.com/mcp"
+        }
+    },
+    "contextFileName": [
+        "siteground/skills/deploy-nodejs/SKILL.md",
+        "siteground/skills/deploy-nodejs/references/archive.md",
+        "siteground/skills/deploy-nodejs/references/frameworks.md"
+    ]
+}

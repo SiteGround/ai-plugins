@@ -1,0 +1,32 @@
+{
+    "name": "siteground",
+    "version": "1.1.0",
+    "description": "Manage your SiteGround services from your AI coding tool through SiteGround's MCP server, for example deploying Node.js apps and managing their environment variables, rollbacks and runtime errors",
+    "author": {
+        "name": "SiteGround",
+        "url": "https://www.siteground.com"
+    },
+    "homepage": "https://www.siteground.com",
+    "license": "Apache-2.0",
+    "keywords": ["siteground", "hosting", "nodejs", "deploy", "mcp"],
+    "skills": "./skills/",
+    "mcpServers": "./.mcp.json",
+    "interface": {
+        "displayName": "SiteGround",
+        "shortDescription": "Manage your SiteGround services",
+        "longDescription": "Connects your AI coding tool to your SiteGround services through SiteGround's MCP server. You can deploy a Node.js app from your project, then redeploy it, set its environment variables, roll it back to an earlier deployment and read its runtime errors. Every action runs as the SiteGround client who signed in.",
+        "developerName": "SiteGround",
+        "category": "Developer Tools",
+        "capabilities": ["Deploy Node.js apps", "Redeploy and roll back", "Set environment variables", "Read runtime errors"],
+        "websiteURL": "https://www.siteground.com",
+        "privacyPolicyURL": "https://www.siteground.com/privacy.htm",
+        "termsOfServiceURL": "https://www.siteground.com/terms.htm",
+        "supportURL": "https://www.siteground.com/support",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png",
+        "defaultPrompt": [
+            "Deploy this Node.js app to SiteGround.",
+            "Redeploy my SiteGround Node.js project with the current code."
+        ]
+    }
+}

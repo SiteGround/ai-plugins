@@ -1,0 +1,7 @@
+{
+    "mcpServers": {
+        "siteground": {
+            "url": "https://client-api.siteground.com/mcp"
+        }
+    }
+}

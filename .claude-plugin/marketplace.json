@@ -1,0 +1,15 @@
+{
+    "name": "siteground",
+    "description": "SiteGround's plugin for AI coding tools",
+    "owner": {
+        "name": "SiteGround",
+        "url": "https://www.siteground.com"
+    },
+    "plugins": [
+        {
+            "name": "siteground",
+            "source": "./siteground",
+            "description": "Manage your SiteGround services from your AI coding tool"
+        }
+    ]
+}
