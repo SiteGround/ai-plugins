@@ -9,7 +9,8 @@
     },
     "homepage": "https://www.siteground.com",
     "privacyPolicyUrl": "https://www.siteground.com/privacy.htm",
-    "icon": "./assets/logo.png",
+    "termsOfServiceUrl": "https://siteground.com/viewtos/siteground_terms_of_service",
+    "icon": "./.claude-plugin/icon.png",
     "license": "Apache-2.0",
     "keywords": ["siteground", "hosting", "nodejs", "deploy", "mcp"]
 }
