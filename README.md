@@ -12,6 +12,9 @@ agent how to use it. The first, `deploy-nodejs`, deploys and manages Node.js app
   - `.mcp.json` (Claude Code and Codex) and `mcp.json` (Cursor, which reads the name without the
     dot): the server.
   - `skills/`: the skills, the same for all three; so far `deploy-nodejs`.
+  - `README.md`: the plugin's listing description, with what the server's tools can do (send,
+    publish, change, delete). Anthropic's directory reads it, and refuses a plugin whose README
+    doesn't describe tools that send or delete. Update it when the server gets such a tool.
   - No icon for now. Anthropic's directory refuses a first version with any image it can't check,
     so the icon comes in a later version, through an appeal there: `.claude-plugin/icon.png`, set
     as `icon` in Claude Code's manifest, `logo` in Cursor's, and `logo` and `composerIcon` in

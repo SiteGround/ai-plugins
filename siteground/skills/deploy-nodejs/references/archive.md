@@ -23,7 +23,7 @@ Open each file listed and leave out the ones that do hold a secret: add its path
 
 ## 2. Pack, check and upload in one command
 
-Run the block as one command from the project directory, with `<max_bytes>` and `<upload_url>` replaced by the values from `create_archive_upload`. Don't split it: a shell variable such as `$dir` is gone once a command ends, and many agents start a new shell for every command. The block makes the archive in a new temporary folder outside the project, because `zip` adds to an archive that already exists and would keep files deleted from the project. It prints the archive's size, stops before uploading when the archive is larger than `max_bytes`, and deletes the folder at the end, since the folder holds a copy of the project's source.
+Run the block as one command from the project directory, with `<upload_url>` replaced by the address from `create_archive_upload`, kept inside the single quotes. Use it only if it starts with `https://` and has no spaces or quotes. Put nothing else from the server into the command. Don't split it: a shell variable such as `$dir` is gone once a command ends, and many agents start a new shell for every command. The block makes the archive in a new temporary folder outside the project, because `zip` adds to an archive that already exists and would keep files deleted from the project. It prints the archive's size and deletes the folder at the end, since the folder holds a copy of the project's source.
 
 macOS and Linux, with `zip` (`-y` packs symbolic links as links):
 
@@ -31,8 +31,7 @@ macOS and Linux, with `zip` (`-y` packs symbolic links as links):
 dir=$(mktemp -d) &&
 zip -r -q -y "$dir/app.zip" . -x 'node_modules/*' '*/node_modules/*' '.git/*' 'dist/*' 'build/*' '.next/*' 'out/*' '.env*' '*/.env*' &&
 size=$(wc -c < "$dir/app.zip" | tr -d ' ') && echo "Archive size: $size bytes" &&
-[ "$size" -le <max_bytes> ] &&
-curl -F "file=@$dir/app.zip" "<upload_url>"
+curl -F "file=@$dir/app.zip" '<upload_url>'
 rm -rf "$dir"
 ```
 
@@ -42,8 +41,7 @@ Or without `zip` (`tar` leaves these names out in every folder, and packs symbol
 dir=$(mktemp -d) &&
 tar -czf "$dir/app.tar.gz" --exclude=node_modules --exclude=.git --exclude=dist --exclude=build --exclude=.next --exclude=out --exclude='.env*' . &&
 size=$(wc -c < "$dir/app.tar.gz" | tr -d ' ') && echo "Archive size: $size bytes" &&
-[ "$size" -le <max_bytes> ] &&
-curl -F "file=@$dir/app.tar.gz" "<upload_url>"
+curl -F "file=@$dir/app.tar.gz" '<upload_url>'
 rm -rf "$dir"
 ```
 
@@ -56,11 +54,11 @@ tar.exe -a -c -f "$dir\app.zip" --exclude=node_modules --exclude=.git --exclude=
 if ($LASTEXITCODE -eq 0) {
     $size = (Get-Item "$dir\app.zip").Length
     "Archive size: $size bytes"
-    if ($size -le <max_bytes>) { curl.exe -F "file=@$dir\app.zip" "<upload_url>" }
+    curl.exe -F "file=@$dir\app.zip" '<upload_url>'
 }
 Remove-Item -Recurse -Force $dir
 ```
 
 `Compress-Archive` can't leave folders out, so avoid it for projects that have `node_modules`.
 
-The upload's response is JSON with the `archive_handle`. If the size is over `max_bytes`, nothing was uploaded: find what makes the archive large, such as media or data files the app doesn't need, leave it out and run the block again.
+The upload's response is JSON with the `archive_handle`. If the upload is refused because the archive is too large (`archive_too_large`, over `max_bytes`): find what makes the archive large, such as media or data files the app doesn't need, leave it out and run the block again.
