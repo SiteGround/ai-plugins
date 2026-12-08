@@ -12,10 +12,10 @@ agent how to use it. The first, `deploy-nodejs`, deploys and manages Node.js app
   - `.mcp.json` (Claude Code and Codex) and `mcp.json` (Cursor, which reads the name without the
     dot): the server.
   - `skills/`: the skills, the same for all three; so far `deploy-nodejs`.
-  - `.claude-plugin/icon.png`: the SiteGround mark, without the wordmark, on white, 1024 × 1024 px.
-    The plugin's only image: `icon` in Claude Code's manifest (where Anthropic's directory expects
-    it), `logo` in Cursor's, and both `logo` and `composerIcon` in Codex's. Anthropic's directory
-    can't check images, so a changed icon needs a review there.
+  - No icon for now. Anthropic's directory refuses a first version with any image it can't check,
+    so the icon comes in a later version, through an appeal there: `.claude-plugin/icon.png`, set
+    as `icon` in Claude Code's manifest, `logo` in Cursor's, and `logo` and `composerIcon` in
+    Codex's.
 - `gemini-extension.json`: makes the repository a Gemini CLI extension. Gemini CLI reads it only at
   the repository's root and loads skills only from a `skills/` folder there, so it declares the
   server itself and loads the `deploy-nodejs` skill as context files. Keep its `version` the same as
