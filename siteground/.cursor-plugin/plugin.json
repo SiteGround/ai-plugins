@@ -1,7 +1,7 @@
 {
     "name": "siteground",
     "displayName": "SiteGround",
-    "version": "1.1.5",
+    "version": "1.1.6",
     "description": "Manage your SiteGround services from your AI coding tool through SiteGround's MCP server, for example deploying Node.js apps and managing their environment variables, rollbacks and runtime errors. Its tools can create, replace, roll back and delete deployments, and set or delete environment variables.",
     "author": {
         "name": "SiteGround"
