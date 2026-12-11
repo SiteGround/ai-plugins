@@ -10,8 +10,10 @@ agent how to use it. The first, `deploy-nodejs`, deploys and manages Node.js app
   - `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` and `.codex-plugin/plugin.json`: its
     manifests for Claude Code, Cursor and Codex. Keep their `version` the same.
   - `.mcp.json` (Claude Code) and `mcp.json` (Cursor, which reads the name without the dot): the
-    server, with `type` and `url` only. Anthropic's directory refuses any other field in a server
-    entry, so Codex's OpenAI sign-in settings are in `.codex-plugin/mcp.json`, which only Codex reads.
+    server, with `type` and `url` only. Codex reads `.mcp.json` too. Anthropic's directory refuses
+    any other field in a server entry, and any server file where Claude Code doesn't read one, so
+    the server with Codex's OpenAI sign-in settings is kept outside the plugin folder, in
+    `codex/.mcp.json`, and goes into Codex's ZIP only.
   - `skills/`: the skills, the same for all three; so far `deploy-nodejs`.
   - `README.md`: the plugin's listing description, with what the server's tools can do (send,
     publish, change, delete). Anthropic's directory reads it, and refuses a plugin whose README
@@ -94,7 +96,7 @@ its top level, made from the same version. Make it in a new temporary folder: `z
 that already exists, so files removed from the plugin would stay in it.
 
 ```
-dir=$(mktemp -d) && (cd siteground && zip -r "$dir/siteground-codex.zip" .codex-plugin skills) && (cd codex && zip -r "$dir/siteground-codex.zip" assets)
+dir=$(mktemp -d) && (cd siteground && zip -r "$dir/siteground-codex.zip" .codex-plugin skills) && (cd codex && zip -r "$dir/siteground-codex.zip" .mcp.json assets)
 ```
 
 Its MCP server has to be in the first ZIP: OpenAI can't add one to a plugin uploaded without it.
