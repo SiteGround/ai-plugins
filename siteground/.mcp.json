@@ -2,20 +2,7 @@
     "mcpServers": {
         "siteground": {
             "type": "http",
-            "url": "https://client-api.siteground.com/mcp",
-            "extensions": {
-                "com.openai": {
-                    "auth": {
-                        "type": "oauth",
-                        "authorizationUrl": "https://uapi.siteground.com/authorize",
-                        "tokenUrl": "https://uapi.siteground.com/token",
-                        "registrationUrl": "https://uapi.siteground.com/register",
-                        "client": {
-                            "mode": "dcr"
-                        }
-                    }
-                }
-            }
+            "url": "https://client-api.siteground.com/mcp"
         }
     }
 }

@@ -9,16 +9,17 @@ agent how to use it. The first, `deploy-nodejs`, deploys and manages Node.js app
 - `siteground/`: the plugin, one folder for every tool.
   - `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` and `.codex-plugin/plugin.json`: its
     manifests for Claude Code, Cursor and Codex. Keep their `version` the same.
-  - `.mcp.json` (Claude Code and Codex) and `mcp.json` (Cursor, which reads the name without the
-    dot): the server.
+  - `.mcp.json` (Claude Code) and `mcp.json` (Cursor, which reads the name without the dot): the
+    server, with `type` and `url` only. Anthropic's directory refuses any other field in a server
+    entry, so Codex's OpenAI sign-in settings are in `.codex-plugin/mcp.json`, which only Codex reads.
   - `skills/`: the skills, the same for all three; so far `deploy-nodejs`.
   - `README.md`: the plugin's listing description, with what the server's tools can do (send,
     publish, change, delete). Anthropic's directory reads it, and refuses a plugin whose README
     doesn't describe tools that send or delete. Update it when the server gets such a tool.
   - No icon for now. Anthropic's directory refuses a first version with any image it can't check,
     so the icon comes in a later version, through an appeal there: `.claude-plugin/icon.png`, set
-    as `icon` in Claude Code's manifest, `logo` in Cursor's, and `logo` and `composerIcon` in
-    Codex's.
+    as `icon` in Claude Code's manifest and `logo` in Cursor's. Codex's icon is kept outside the
+    plugin folder, in `codex/assets/`, and added to Codex's ZIP only.
 - `gemini-extension.json`: makes the repository a Gemini CLI extension. Gemini CLI reads it only at
   the repository's root and loads skills only from a `skills/` folder there, so it declares the
   server itself and loads the `deploy-nodejs` skill as context files. Keep its `version` the same as
@@ -93,7 +94,7 @@ its top level, made from the same version. Make it in a new temporary folder: `z
 that already exists, so files removed from the plugin would stay in it.
 
 ```
-dir=$(mktemp -d) && cd siteground && zip -r "$dir/siteground-codex.zip" .codex-plugin .mcp.json skills assets
+dir=$(mktemp -d) && (cd siteground && zip -r "$dir/siteground-codex.zip" .codex-plugin skills) && (cd codex && zip -r "$dir/siteground-codex.zip" assets)
 ```
 
 Its MCP server has to be in the first ZIP: OpenAI can't add one to a plugin uploaded without it.
