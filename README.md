@@ -22,6 +22,10 @@ agent how to use it. The first, `deploy-nodejs`, deploys and manages Node.js app
     so the icon comes in a later version, through an appeal there: `.claude-plugin/icon.png`, set
     as `icon` in Claude Code's manifest and `logo` in Cursor's. Codex's icon is kept outside the
     plugin folder, in `codex/assets/`, and added to Codex's ZIP only.
+- `antigravity/`: the files specific to Google Antigravity (`plugin.json`, `mcp_config.json` and
+  `README.md`), kept outside `siteground/` because Anthropic's directory refuses `mcp_config.json` and
+  Antigravity's `--strict` validator warns on `.mcp.json` and `mcp.json`. Packed into Antigravity's
+  ZIP with `siteground/skills`, `codex/assets` and `LICENSE`.
 - `gemini-extension.json`: makes the repository a Gemini CLI extension. Gemini CLI reads it only at
   the repository's root and loads skills only from a `skills/` folder there, so it declares the
   server itself and loads the `deploy-nodejs` skill as context files. Keep its `version` the same as
@@ -71,6 +75,12 @@ gemini extensions install https://github.com/SiteGround/ai-plugins
 Then restart Gemini CLI and sign in with `/mcp auth siteground`. Gemini CLI's extension gallery
 lists public repositories that have the `gemini-cli-extension` topic, and checks them every day.
 
+### Antigravity
+
+From Antigravity's marketplace (`agy plugin install siteground@antigravity-plugins-partners`), once
+it is listed there. To try a local copy, unpack the release ZIP into a folder and run
+`agy plugin install <folder>`.
+
 ### Without the plugin
 
 Any MCP client can add the server by its address, for example
@@ -85,7 +95,8 @@ only when its `version` goes up.
 
 1. Raise `version`, to the same value, in `siteground/.claude-plugin/plugin.json`,
    `siteground/.cursor-plugin/plugin.json`, `siteground/.codex-plugin/plugin.json`,
-   `gemini-extension.json`, and `metadata.version` in `.cursor-plugin/marketplace.json`.
+   `antigravity/plugin.json`, `gemini-extension.json`, and `metadata.version` in
+   `.cursor-plugin/marketplace.json`.
 2. Check the plugin: `claude plugin validate .` and
    `claude plugin validate siteground --profile directory`, which lists what Anthropic's directory
    would refuse.
@@ -100,3 +111,9 @@ dir=$(mktemp -d) && (cd siteground && zip -r "$dir/siteground-codex.zip" .codex-
 ```
 
 Its MCP server has to be in the first ZIP: OpenAI can't add one to a plugin uploaded without it.
+
+Antigravity's release archive is built the same way and validated with `agy`:
+
+```
+dir=$(mktemp -d) && (cd antigravity && zip -r "$dir/siteground-antigravity.zip" plugin.json mcp_config.json README.md) && (cd siteground && zip -r "$dir/siteground-antigravity.zip" skills) && (cd codex && zip -r "$dir/siteground-antigravity.zip" assets) && zip -j "$dir/siteground-antigravity.zip" LICENSE && agy plugin validate --strict "$dir/siteground-antigravity.zip"
+```

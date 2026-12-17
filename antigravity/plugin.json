@@ -1,0 +1,21 @@
+{
+    "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+    "name": "siteground",
+    "displayName": "SiteGround",
+    "version": "1.1.8",
+    "description": "Deploy and manage Node.js apps, environment variables, rollbacks and runtime errors on SiteGround from Antigravity via SiteGround's MCP server.",
+    "logo": "assets/logo.png",
+    "author": {
+        "name": "SiteGround",
+        "url": "https://www.siteground.com"
+    },
+    "homepage": "https://www.siteground.com",
+    "repository": "https://github.com/SiteGround/ai-plugins",
+    "license": "Apache-2.0",
+    "keywords": ["siteground", "hosting", "nodejs", "deploy", "mcp"],
+    "suggestedPrompts": [
+        "Deploy this Node.js app to SiteGround.",
+        "Redeploy my SiteGround Node.js project with the current code.",
+        "Check the recent runtime errors for my SiteGround Node.js project."
+    ]
+}
